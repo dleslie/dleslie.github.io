@@ -56,7 +56,7 @@ make fetch
 
 ## Including / Excluding Repositories
 
-- **Table**: `app.js` (`fetchAllPublicRepos`) queries all public repositories owned by `dleslie` (`type=owner`) and sorts them by **last updated** (default), **starred**, or **name**.
+- **Table**: `app.js` (`fetchAllPublicRepos`) queries all public repositories owned by `dleslie` (`type=owner`) and sorts them by **last updated** (default), **starred**, or **name**, always placing forked repositories at the bottom.
 - **Feed**: `app.js` (`buildFeedItems`) includes public events where `actor.login` is `dleslie` on `dleslie` repositories, and skips forks in the supplemental `pushed_at` fallback.
 - **Excluding specific repos**: Make a repository private on GitHub to remove it automatically, or add a name filter in `fetchAllPublicRepos()` in `app.js` if you want to hide specific public repos from the site.
 - **Click targets**: Repositories with GitHub Pages enabled (`has_pages: true`) link to `https://dleslie.github.io/<repo>/` (or `https://dleslie.github.io/` for `dleslie.github.io`); all others link to their GitHub repository (`html_url`).

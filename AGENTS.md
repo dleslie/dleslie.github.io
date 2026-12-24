@@ -37,7 +37,7 @@ It has zero framework or bundler dependencies and uses `.nojekyll` so GitHub Pag
 - **GitHub integration**:
   - `app.js` queries `https://api.github.com/users/dleslie/repos` and `.../events/public` directly in the browser, with `sessionStorage` caching (5 minutes) and `window.__GITHUB_FALLBACK__` fallback.
   - Clicking a repository must route to its GitHub Pages URL (`https://dleslie.github.io/<repo>/`, or `https://dleslie.github.io/` for `dleslie.github.io`) when `has_pages` is true, or to `html_url` otherwise.
-  - Default repository table sort order is **last updated** (`pushed_at` descending), with interactive sorting by **starred** and **name**.
+  - Default repository table sort order is **last updated** (`pushed_at` descending), with interactive sorting by **starred** and **name**, and forked repositories always grouped at the bottom.
 
 ## Verification
 

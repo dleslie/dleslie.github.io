@@ -483,27 +483,30 @@
     dom.feedMoreWrap.hidden = filtered.length <= state.feedLimit;
   }
 
+  /**
+   * Sort repositories with non-forks always preceding forks under every sort mode.
+   */
   function sortRepos(repos) {
     const list = repos.slice();
-    if (state.repoSort === "starred") {
-      list.sort((a, b) => {
+    list.sort((a, b) => {
+      const forkDiff = Number(Boolean(a.fork)) - Number(Boolean(b.fork));
+      if (forkDiff !== 0) {
+        return forkDiff;
+      }
+      if (state.repoSort === "starred") {
         const diff = (b.stargazers_count || 0) - (a.stargazers_count || 0);
         if (diff !== 0) {
           return diff;
         }
         return String(b.pushed_at || "").localeCompare(String(a.pushed_at || ""));
-      });
-    } else if (state.repoSort === "name") {
-      list.sort((a, b) =>
-        String(a.name || "").toLowerCase().localeCompare(String(b.name || "").toLowerCase())
+      }
+      if (state.repoSort === "name") {
+        return String(a.name || "").toLowerCase().localeCompare(String(b.name || "").toLowerCase());
+      }
+      return String(b.pushed_at || b.updated_at || "").localeCompare(
+        String(a.pushed_at || a.updated_at || "")
       );
-    } else {
-      list.sort((a, b) =>
-        String(b.pushed_at || b.updated_at || "").localeCompare(
-          String(a.pushed_at || a.updated_at || "")
-        )
-      );
-    }
+    });
     return list;
   }
 
