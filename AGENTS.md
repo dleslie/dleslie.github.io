@@ -8,6 +8,7 @@ This is a static personal and professional website hosted on GitHub Pages for `d
 It has zero framework or bundler dependencies and uses `.nojekyll` so GitHub Pages serves files directly.
 
 - `index.html`, `style.css`, `app.js`: Root page, styling, and client-side logic.
+- `webapp-theme.css`, `webapp-theme.js`: Shared theme overlay injected into synced app `index.html` pages by `scripts/sync_apps.py` so they inherit root `style.css` tokens and the `dleslie_theme` toggle (falling back cleanly to embedded styles offline).
 - `blog.org`: Source of truth for blog-style comments (Emacs Org-mode).
 - `apps.toml`: Source of truth for public `wasm-deploy` web apps.
 - `scripts/export-org.el`: Batch Emacs Lisp exporter converting `blog.org` into `data/posts.json` and `data/posts.js`.

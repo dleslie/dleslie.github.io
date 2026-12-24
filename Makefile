@@ -54,6 +54,7 @@ check: build
 	$(JQ) empty $(POSTS_JSON)
 	$(JQ) empty $(WEBAPPS_JSON)
 	$(NODE) --check app.js
+	$(NODE) --check webapp-theme.js
 	$(NODE) --check $(POSTS_JS)
 	$(NODE) --check $(WEBAPPS_JS)
 	$(NODE) --check $(GITHUB_FALLBACK)

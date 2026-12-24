@@ -29,6 +29,11 @@ OUT_JS = REPO_ROOT / "data" / "webapps.js"
 APP_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 RESERVED_IDS = {"data", "scripts"}
 REQUIRED_FIELDS = ("id", "name", "description", "source_dir", "stage_subdir", "license")
+THEME_BLOCK_RE = re.compile(
+    r"\s*<!-- dleslie-site-theme:start -->.*?<!-- dleslie-site-theme:end -->",
+    re.DOTALL,
+)
+HEAD_CLOSE_RE = re.compile(r"</head>", re.IGNORECASE)
 
 
 class ManifestError(ValueError):
@@ -192,6 +197,56 @@ def is_excluded(rel_posix: str, patterns: list[str]) -> bool:
     return any(fnmatch.fnmatch(rel_posix, pattern) for pattern in patterns)
 
 
+def build_theme_snippet(rel_from_app: Path, app_id: str) -> str:
+    """Build the `<head>` snippet linking root `style.css` and `webapp-theme.{css,js}`."""
+    # Pages live at `<app_id>/index.html` (depth 1) or `<app_id>/<sub>/index.html` (depth >= 2).
+    depth = len(rel_from_app.parts)
+    root_prefix = "../" * depth
+    parts = rel_from_app.parent.parts
+    page_label = f"{app_id}/{'/'.join(parts)}" if parts else app_id
+    attrs = [
+        f'src="{root_prefix}webapp-theme.js"',
+        f'data-site-root="{root_prefix}"',
+        f'data-page-label="{page_label}"',
+    ]
+    if parts:
+        # Sub-pages link back one level per nested segment to reach the suite hub.
+        parent_href = "../" * len(parts)
+        attrs.append(f'data-parent-label="{app_id}"')
+        attrs.append(f'data-parent-href="{parent_href}"')
+    script_tag = f"<script {' '.join(attrs)}></script>"
+    return (
+        "\n  <!-- dleslie-site-theme:start -->\n"
+        f'  <link rel="stylesheet" href="{root_prefix}style.css">\n'
+        f'  <link rel="stylesheet" href="{root_prefix}webapp-theme.css">\n'
+        f"  {script_tag}\n"
+        "  <!-- dleslie-site-theme:end -->\n"
+    )
+
+
+def apply_site_theme(dst_dir: Path, app_id: str) -> int:
+    """Inject root `style.css` + `webapp-theme.{css,js}` links into deployed `index.html` pages.
+
+    Template files under `tools/` are skipped. Existing theme blocks are replaced
+    in place so repeated syncs remain idempotent.
+    """
+    themed_count = 0
+    for html_path in sorted(dst_dir.rglob("index.html")):
+        rel_path = html_path.relative_to(dst_dir)
+        if "tools" in rel_path.parts:
+            continue
+        text = html_path.read_text(encoding="utf-8")
+        cleaned = THEME_BLOCK_RE.sub("", text)
+        match = HEAD_CLOSE_RE.search(cleaned)
+        if match is None:
+            continue
+        snippet = build_theme_snippet(rel_path, app_id)
+        updated = cleaned[:match.start()] + snippet + cleaned[match.start():]
+        html_path.write_text(updated, encoding="utf-8")
+        themed_count += 1
+    return themed_count
+
+
 def copy_staged_bundle(src_dir: Path, dst_dir: Path, exclude: list[str]) -> tuple[int, int]:
     """Copy `src_dir` into `dst_dir` via a sibling staging folder, skipping excludes.
 
@@ -283,8 +338,9 @@ def sync_app(app: dict[str, Any], dry_run: bool) -> None:
             )
 
         count, total_bytes = copy_staged_bundle(staged_dir, REPO_ROOT / app_id, app["_exclude"])
+        themed = apply_site_theme(REPO_ROOT / app_id, app_id)
         size_mb = total_bytes / (1024 * 1024)
-        print(f"   installed {count} file(s) ({size_mb:.2f} MiB) -> ./{app_id}/")
+        print(f"   installed {count} file(s) ({size_mb:.2f} MiB, themed {themed} page(s)) -> ./{app_id}/")
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:

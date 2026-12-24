@@ -5,6 +5,7 @@ Personal and professional site for `dleslie`, hosted as a static site on GitHub 
 ## Structure
 
 - `index.html`, `style.css`, `app.js` — static page, styling, and client-side GitHub/feed logic
+- `webapp-theme.css`, `webapp-theme.js` — shared overlay applying `style.css` tokens, light/dark toggle, and top nav bar to synced web-app pages
 - `blog.org` — Emacs Org-mode source for blog entries
 - `apps.toml` — manifest of public `wasm-deploy` web apps (source dirs, optional GitHub URLs, license/attribution links)
 - `scripts/export-org.el` — batch Emacs Lisp exporter (`blog.org` → `data/posts.json` + `data/posts.js`)

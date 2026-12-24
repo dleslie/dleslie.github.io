@@ -1,0 +1,366 @@
+/* Shared overlay mapping dleslie.github.io (style.css) tokens onto synced
+ * wasm-deploy sub-hub and demo pages. Loaded after style.css and each page's
+ * embedded stylesheet so root style.css remains the single source of truth.
+ */
+
+:root {
+  --card-bg: var(--surface);
+  --panel: var(--surface);
+  --text-bright: var(--text);
+  --text-muted: var(--muted);
+  --accent: var(--link);
+  --gold: var(--accent-blog);
+  --blood: var(--accent-blog);
+  --green: var(--accent-repo);
+  --purple: var(--link);
+  --font: var(--font-mono);
+  --mono: var(--font-mono);
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  line-height: 1.55;
+}
+
+body {
+  padding: 1.25rem 1.25rem 3rem;
+}
+
+/* Match root 82ch reading width on sub-hubs; let canvas demos use 1040px. */
+.container {
+  max-width: 82ch;
+  width: 100%;
+  margin: 0 auto;
+}
+
+body:has(canvas) .container,
+body:has(canvas) .dleslie-top-bar,
+body:has(canvas) > header,
+body:has(canvas) > main {
+  max-width: 1040px;
+}
+
+/* Injected single-line site bar mirroring root .top-bar. */
+.dleslie-top-bar {
+  width: 100%;
+  max-width: 82ch;
+  margin: 0 auto 1.25rem;
+  padding: 0.45rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.dleslie-top-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dleslie-top-bar a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dleslie-top-bar a:hover {
+  color: var(--link-hover);
+}
+
+.dleslie-top-bar .dleslie-page-label {
+  color: var(--text);
+}
+
+.dleslie-top-bar .cmd-btn {
+  background: none;
+  border: none;
+  padding: 0.1rem 0.2rem;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.dleslie-top-bar .cmd-btn:hover {
+  color: var(--text);
+}
+
+/* Headers & typography */
+header {
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+body:has(canvas) > header {
+  width: 100%;
+  padding: 0.5rem 0 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+h1,
+.header-main h1,
+.brand h1 {
+  color: var(--text);
+  font-family: var(--font-mono);
+  text-shadow: none;
+  letter-spacing: 0.02em;
+}
+
+.section-title {
+  color: var(--text);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+/* Flat badges & tags */
+.badge,
+.badge.green,
+.badge.gold,
+.badge.amber,
+.badge.red {
+  border-radius: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 0.05rem 0.4rem;
+}
+
+.badge.green {
+  color: var(--accent-repo);
+  border-color: var(--accent-repo);
+}
+
+.badge.gold {
+  color: var(--accent-blog);
+  border-color: var(--accent-blog);
+}
+
+.tag {
+  border-radius: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.72rem;
+  padding: 0.05rem 0.35rem;
+}
+
+/* Sub-hub cards, boxes, and shader lists */
+.card,
+.info-box,
+.guide-box,
+.info-grid,
+.shader-item,
+.debug-panel,
+.debug-card,
+.comm-cell,
+.network-info,
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--text);
+}
+
+.card:hover {
+  border-color: var(--text);
+  transform: none;
+}
+
+.card-title,
+.info-box h3,
+.info-grid h2,
+.debug-card-header h3,
+.modal-header h2,
+.shader-item-title,
+.param-val {
+  color: var(--text);
+}
+
+.card-desc,
+.info-box,
+.guide-box,
+.info-grid,
+.shader-item-desc,
+.param-row span,
+.stats-row,
+.debug-card-summary,
+.comm-lbl {
+  color: var(--muted);
+}
+
+.info-box code,
+.guide-box code,
+.modal-desc code,
+kbd {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text);
+}
+
+.shader-item,
+.debug-card,
+.comm-cell {
+  background: var(--bg);
+}
+
+.dbg-bar-wrap,
+.loading-bar-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+}
+
+.dbg-bar,
+.loading-bar-fill {
+  background: var(--accent-repo);
+}
+
+/* Flat terminal controls */
+.btn,
+button,
+.file-btn,
+select,
+select.shader-select,
+a.btn-back,
+.debug-tool-btn {
+  border-radius: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: none;
+  transition: border-color 0.1s ease, background-color 0.1s ease, color 0.1s ease;
+}
+
+.btn:hover,
+button:hover,
+.file-btn:hover,
+select:hover,
+select.shader-select:hover,
+a.btn-back:hover,
+.debug-tool-btn:hover {
+  background: var(--bg);
+  border-color: var(--text);
+  color: var(--link);
+}
+
+.btn:not(.secondary),
+button.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.btn:not(.secondary):hover,
+button.primary:hover {
+  background: var(--link);
+  border-color: var(--link);
+  color: var(--bg);
+}
+
+.btn.secondary {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+select.shader-select optgroup {
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.dleslie-top-bar .cmd-btn,
+.dleslie-top-bar .cmd-btn:hover {
+  background: none;
+  border: none;
+}
+
+/* Preserve high contrast for CRT viewport, overlays, and modal backdrop */
+.viewport-box,
+.viewport-wrap {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
+  background: #000;
+}
+
+#toast {
+  background: var(--surface);
+  border: 1px solid var(--text);
+  border-radius: 0;
+  color: var(--text);
+}
+
+.loading-overlay {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.loading-title {
+  color: var(--text);
+}
+
+.loading-spinner {
+  border-color: var(--border);
+  border-top-color: var(--text);
+}
+
+.btn-active {
+  background: var(--accent-blog) !important;
+  border-color: var(--accent-blog) !important;
+  color: var(--bg) !important;
+}
+
+.comm-val {
+  color: var(--text);
+}
+
+.comm-val.active {
+  color: var(--accent-blog);
+  text-shadow: none;
+}
+
+.param-row input[type="range"] {
+  accent-color: var(--link);
+}
+
+.modal-header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+}
+
+.modal-close:hover {
+  color: var(--text);
+  background: var(--surface);
+}
