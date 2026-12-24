@@ -316,7 +316,8 @@ a:hover {
   font-weight: 700;
 }
 
-.repo-src-link {
+.repo-src-link,
+.repo-fork-label {
   font-size: 0.8rem;
   color: var(--muted);
 }

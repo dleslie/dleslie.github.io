@@ -537,6 +537,9 @@
             escapeHtml(repo.html_url) +
             '" rel="noopener" title="View source repository">[src]</a>'
           : "";
+      const forkLabel = repo.fork
+        ? ' <span class="repo-fork-label" title="Forked repository">[fork]</span>'
+        : "";
       const desc = repo.description
         ? '<div class="repo-desc">' + escapeHtml(repo.description) + "</div>"
         : "";
@@ -549,6 +552,7 @@
                 escapeHtml(repo.name) +
               "</a>" +
               srcLink +
+              forkLabel +
             "</div>" +
             desc +
           "</td>" +
