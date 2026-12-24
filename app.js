@@ -351,6 +351,7 @@
       const post = state.posts[i];
       items.push({
         type: "blog",
+        id: post.id ? String(post.id) : "",
         date: formatIsoDate(post.date),
         sortKey: String(post.date || "") + "T23:59:59Z",
         title: post.title || "Untitled",
@@ -447,8 +448,9 @@
       if (item.type === "blog") {
         const tagText =
           item.tags.length > 0 ? ":" + item.tags.map(escapeHtml).join(":") + ":" : "";
+        const idAttr = item.id ? ' id="post-' + escapeHtml(item.id) + '"' : "";
         htmlParts.push(
-          '<article class="feed-item">' +
+          '<article class="feed-item"' + idAttr + ">" +
             '<div class="feed-meta">' +
               '<span class="feed-date">' + escapeHtml(item.date) + "</span>" +
               '<span class="badge badge-blog">[BLOG]</span>' +

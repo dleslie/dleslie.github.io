@@ -13,6 +13,7 @@ It has zero framework or bundler dependencies and uses `.nojekyll` so GitHub Pag
 - `apps.toml`: Source of truth for public `wasm-deploy` web apps.
 - `scripts/export-org.el`: Batch Emacs Lisp exporter converting `blog.org` into `data/posts.json` and `data/posts.js`.
 - `scripts/sync_apps.py`: Pulls `apps.toml` entries via `make wasm-deploy` into staging, copies bundles into `./<id>/`, and exports public metadata to `data/webapps.json` and `data/webapps.js`.
+- `scripts/generate_rss.py`: Generates deterministic RSS 2.0 `feed.xml` from `data/posts.json`, `data/webapps.json`, and `CNAME`.
 - `data/github-fallback.js`: Optional offline/rate-limit fallback snapshot of GitHub repos and public events.
 - `Makefile`: Build, fetch, check, and local serve automation.
 
@@ -30,6 +31,9 @@ It has zero framework or bundler dependencies and uses `.nojekyll` so GitHub Pag
   - Never hand-edit `data/webapps.json` or `data/webapps.js`.
   - Edit `apps.toml` and run `make sync-apps` (or `make sync-apps APP=<id>` for ad-hoc pulls, `make webapps-data` for metadata-only changes).
   - License and attribution files are linked to public GitHub URLs only (do not copy license files into this repo unless the user asks).
+- **RSS workflow**:
+  - Never hand-edit `feed.xml`.
+  - Run `make` or `make rss` (or `make check`) to regenerate `feed.xml` from `data/posts.json` and `data/webapps.json` and commit it alongside post/app updates.
 - **GitHub integration**:
   - `app.js` queries `https://api.github.com/users/dleslie/repos` and `.../events/public` directly in the browser, with `sessionStorage` caching (5 minutes) and `window.__GITHUB_FALLBACK__` fallback.
   - Clicking a repository must route to its GitHub Pages URL (`https://dleslie.github.io/<repo>/`, or `https://dleslie.github.io/` for `dleslie.github.io`) when `has_pages` is true, or to `html_url` otherwise.

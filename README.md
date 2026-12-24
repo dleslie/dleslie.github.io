@@ -10,6 +10,7 @@ Personal and professional site for `dleslie`, hosted as a static site on GitHub 
 - `apps.toml` — manifest of public `wasm-deploy` web apps (source dirs, optional GitHub URLs, license/attribution links)
 - `scripts/export-org.el` — batch Emacs Lisp exporter (`blog.org` → `data/posts.json` + `data/posts.js`)
 - `scripts/sync_apps.py` — pulls apps from `apps.toml` via `make wasm-deploy` into staging, copies to `./<id>/`, and exports `data/webapps.{json,js}`
+- `scripts/generate_rss.py` — generates deterministic RSS 2.0 `feed.xml` from `data/posts.json` and `data/webapps.json`
 - `data/github-fallback.js` — optional offline/rate-limit snapshot of GitHub repos and events
 - `Makefile` — build, fetch, check, and local preview automation
 - `.nojekyll` — disables Jekyll processing on GitHub Pages
@@ -79,8 +80,9 @@ Web apps live in `apps.toml` and are deployed at `./<id>/` so each app's `../` l
 ## Local Preview & Make Targets
 
 ```sh
-make                      # Export blog.org -> data/posts.* and apps.toml -> data/webapps.*
-make sync-apps [APP=<id>] # Build via make wasm-deploy into staging and copy into ./<id>/
+make                      # Export data/posts.*, data/webapps.*, and feed.xml
+make rss                  # Regenerate feed.xml only
+make sync-apps [APP=<id>] # Build via make wasm-deploy into staging, copy into ./<id>/, and update RSS
 make webapps-data         # Regenerate data/webapps.{json,js} from apps.toml only
 make fetch                # Refresh data/github-fallback.js from GitHub API
 make check                # Rebuild data files and validate Python/JSON/JS syntax

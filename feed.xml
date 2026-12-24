@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>dleslie // ~</title>
+    <link>https://dleslie.com/</link>
+    <description>Notes from blog.org and published WebAssembly apps by Dan Leslie (dleslie).</description>
+    <language>en-us</language>
+    <atom:link href="https://dleslie.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Sat, 14 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Welcome to the wire</title>
+      <link>https://dleslie.com/#post-2026-11-14-welcome-to-the-wire</link>
+      <guid isPermaLink="true">https://dleslie.com/#post-2026-11-14-welcome-to-the-wire</guid>
+      <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
+      <category>blog</category>
+      <category>meta</category>
+      <category>web</category>
+      <description><![CDATA[<p>
+This site is built in the spirit of the pre-HTTP internet: plain text first,
+minimal markup, zero trackers, and no client-side framework bloat.
+</p>
+
+<p>
+Blog entries live in <code>blog.org</code> and are exported to static data via <code>make</code>
+using Emacs in batch mode. Public repository metadata and recent activity
+are queried directly from GitHub's API for <code>dleslie</code>.
+</p>
+
+<p>
+If you are looking for a project's live page, clicking a repository in the
+table below will route to its GitHub Pages deployment when available, or
+directly to its source repository otherwise.</p>]]></description>
+    </item>
+    <item>
+      <title>Notes on building static things to last</title>
+      <link>https://dleslie.com/#post-2026-11-10-notes-on-building-static-things-to-last</link>
+      <guid isPermaLink="true">https://dleslie.com/#post-2026-11-10-notes-on-building-static-things-to-last</guid>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
+      <category>blog</category>
+      <category>engineering</category>
+      <description><![CDATA[<p>
+A personal site should outlive the current decade's build tools:
+</p>
+
+<ul class="org-ul">
+<li>Keep the source in plain text (<code>org-mode</code>).</li>
+<li>Keep the build step a single <code>Makefile</code> invoking standard tools.</li>
+<li>Keep the output static HTML, CSS, and vanilla JavaScript.</li>
+</ul>
+
+<div class="org-src-container">
+<pre class="src src-text">emacs -Q --batch -&gt; data/posts.json + data/posts.js -&gt; index.html
+</pre>
+</div>]]></description>
+    </item>
+    <item>
+      <title>Sega Genesis / CD / 32X Dev Suite (v1.0.0)</title>
+      <link>https://dleslie.com/sega-dev/</link>
+      <guid isPermaLink="false">urn:dleslie:webapp:sega-dev:v1.0.0</guid>
+      <category>webapp</category>
+      <category>WebAssembly</category>
+      <category>Sega 32X</category>
+      <category>Sega CD</category>
+      <category>Genesis</category>
+      <category>PicoDrive</category>
+      <category>Single-File</category>
+      <description><![CDATA[<p>Development and architectural verification suite for Sega Genesis, Sega CD, and Sega 32X with standalone PicoDrive WebAssembly demos and 48-word hardware telemetry.</p>
+<p>Links: <a href="https://github.com/dleslie/sega-32x-cd-genesis-dev-skill">GitHub</a></p>
+<p>License &amp; attribution: MIT; bundled emulator cores are non-commercial — <a href="https://github.com/dleslie/sega-32x-cd-genesis-dev-skill/blob/master/LICENSE">LICENSE</a> · <a href="https://github.com/dleslie/sega-32x-cd-genesis-dev-skill/blob/master/artifacts/LICENSES.md">artifacts/LICENSES.md</a></p>]]></description>
+    </item>
+    <item>
+      <title>WASM Deploy &amp; Shader Suite (v1.2.0)</title>
+      <link>https://dleslie.com/wasm-deploy/</link>
+      <guid isPermaLink="false">urn:dleslie:webapp:wasm-deploy:v1.2.0</guid>
+      <category>webapp</category>
+      <category>WebAssembly</category>
+      <category>Libretro</category>
+      <category>GLSL Shaders</category>
+      <category>WebGL</category>
+      <category>Single-File</category>
+      <category>localStorage</category>
+      <description><![CDATA[<p>Standalone single-file WebAssembly deployment suite and WebGL Libretro GLSL shader pipeline supporting CRT, handheld LCD, vintage monitor, vector glow, and scaling presets.</p>
+<p>Links: <a href="https://github.com/dleslie/wasm-deploy-skill">GitHub</a> · <a href="https://dleslie.com/wasm-deploy/demo/">shader demo</a></p>
+<p>License &amp; attribution: MIT; third-party shader notices apply — <a href="https://github.com/dleslie/wasm-deploy-skill/blob/master/LICENSE">LICENSE</a></p>]]></description>
+    </item>
+  </channel>
+</rss>
