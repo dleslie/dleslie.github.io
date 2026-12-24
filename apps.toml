@@ -1,0 +1,55 @@
+# Public WebApps manifest for dleslie.github.io.
+#
+# Pull apps on demand via `make sync-apps` (or `make sync-apps APP=<id>`),
+# which runs each project's `make wasm-deploy` into a temporary staging
+# directory, copies the output to ./<id>/, and regenerates data/webapps.{json,js}.
+# Run `make webapps-data` to regenerate data/webapps.{json,js} without rebuilding.
+#
+# Only public metadata is exported into data/webapps.{json,js}; local fields
+# (source_dir, make_target, deploy_args, stage_subdir, exclude) stay private to
+# the manifest and sync script.
+
+[[apps]]
+id = "sega-dev"
+name = "Sega Genesis / CD / 32X Dev Suite"
+version = "v1.0.0"
+description = "Development and architectural verification suite for Sega Genesis, Sega CD, and Sega 32X with standalone PicoDrive WebAssembly demos and 48-word hardware telemetry."
+source_dir = "/home/dleslie/Workspace/public/dleslie/sega-32x-cd-genesis-dev-skill"
+make_target = "wasm-deploy"
+deploy_args = ["DEPLOY_DIR={stage}/sega-dev"]
+stage_subdir = "sega-dev"
+entry = "./sega-dev/"
+tags = ["WebAssembly", "Sega 32X", "Sega CD", "Genesis", "PicoDrive", "Single-File"]
+github_url = "https://github.com/dleslie/sega-32x-cd-genesis-dev-skill"
+license = "MIT; bundled emulator cores are non-commercial"
+
+[[apps.licenses]]
+label = "LICENSE"
+url = "https://github.com/dleslie/sega-32x-cd-genesis-dev-skill/blob/master/LICENSE"
+
+[[apps.licenses]]
+label = "artifacts/LICENSES.md"
+url = "https://github.com/dleslie/sega-32x-cd-genesis-dev-skill/blob/master/artifacts/LICENSES.md"
+
+[[apps]]
+id = "wasm-deploy"
+name = "WASM Deploy & Shader Suite"
+version = "v1.2.0"
+description = "Standalone single-file WebAssembly deployment suite and WebGL Libretro GLSL shader pipeline supporting CRT, handheld LCD, vintage monitor, vector glow, and scaling presets."
+source_dir = "/home/dleslie/Workspace/private/dleslie/wasm-deploy"
+make_target = "wasm-deploy"
+deploy_args = ["HUB_ROOT={stage}"]
+stage_subdir = "wasm-deploy"
+entry = "./wasm-deploy/"
+tags = ["WebAssembly", "Libretro", "GLSL Shaders", "WebGL", "Single-File", "localStorage"]
+github_url = "https://github.com/dleslie/wasm-deploy-skill"
+license = "MIT; third-party shader notices apply"
+exclude = ["LICENSE"]
+
+[[apps.links]]
+label = "shader demo"
+url = "./wasm-deploy/demo/"
+
+[[apps.licenses]]
+label = "LICENSE"
+url = "https://github.com/dleslie/wasm-deploy-skill/blob/master/LICENSE"

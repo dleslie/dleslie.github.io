@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sega Genesis / CD / 32X Dev Suite — WebApps Hub</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-bright: #f0f6fc;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --purple: #bc8cff;
+      --gold: #d4af37;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: "JetBrains Mono", "Fira Code", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      padding: 30px 20px;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header-main h1 {
+      color: var(--text-bright);
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 12px;
+      background: #1f6feb26;
+      color: var(--accent);
+      border: 1px solid #388bfd4d;
+    }
+    .badge.green {
+      background: #23863626;
+      color: var(--green);
+      border-color: #2ea0434d;
+    }
+    .badge.gold {
+      background: #d4af3726;
+      color: var(--gold);
+      border-color: #d4af374d;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--text-bright);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+      line-height: 1.5;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      background: #21262d;
+      border-radius: 4px;
+      color: var(--text);
+    }
+    .btn {
+      display: inline-block;
+      background: #238636;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: #2ea043;
+    }
+    .btn.secondary {
+      background: #21262d;
+      color: var(--text-bright);
+      border: 1px solid var(--border);
+    }
+    .btn.secondary:hover {
+      background: #30363d;
+      border-color: #8b949e;
+    }
+    .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+    .section-title {
+      font-size: 18px;
+      color: var(--text-bright);
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .info-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+    .info-box h3 {
+      color: var(--text-bright);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .info-box ul {
+      margin-left: 20px;
+      margin-top: 8px;
+    }
+    .info-box li {
+      margin-bottom: 4px;
+    }
+    .info-box code {
+      font-family: var(--mono);
+      background: #0d1117;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-bright);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-main">
+        <h1>
+          Sega Genesis / CD / 32X Dev Suite
+          <span class="badge green">Online</span>
+          <span class="badge">v1.0.0</span>
+        </h1>
+        <p style="color:var(--text-muted); font-size:13px; margin-top:6px;">
+          Standalone, zero-dependency WebAssembly runtime powered by PicoDrive with real-time 48-word telemetry and browser localStorage persistence.
+        </p>
+      </div>
+      <div class="nav-actions">
+        <a class="btn secondary" href="../">← Back to WebApps Hub</a>
+      </div>
+    </header>
+
+    <div class="section-title">Demonstrations & Architectural Test Harnesses</div>
+    <div class="grid">
+      <!-- 32X Tower of Power Demo -->
+      <div class="card">
+        <div>
+          <div class="card-title">
+            <span>32X Tower of Power</span>
+            <span class="badge gold">Dual SH-2</span>
+          </div>
+          <div class="card-desc">
+            Complete multi-chip architectural demonstration: Genesis 68000 coordinating with Master and Slave Hitachi SH-2 cores (@ 23 MHz) across COMM0..COMM14 registers, rendering to 32X VDP dual framebuffers with real-time 48-word telemetry inspection.
+          </div>
+          <div class="tags">
+            <span class="tag">Sega 32X</span>
+            <span class="tag">Dual SH-2</span>
+            <span class="tag">M68000</span>
+            <span class="tag">48-Word Telemetry</span>
+            <span class="tag">Single-File</span>
+          </div>
+        </div>
+        <div class="btn-group">
+          <a class="btn" href="./tower-demo/" style="flex:1;">Launch Demo</a>
+        </div>
+      </div>
+
+      <!-- Genesis Turnkey Demo -->
+      <div class="card">
+        <div>
+          <div class="card-title">
+            <span>Genesis Turnkey Demo</span>
+            <span class="badge">Genesis</span>
+          </div>
+          <div class="card-desc">
+            Pure Sega Genesis hardware sprite engine showcase: real-time sprite scaling across all 4 VDP sizes (8x8, 16x16, 24x24, 32x32), hardware SAT depth sorting, dual interactive modes (3D DNA Double Helix & Mode-7 style Infinite Forest), and full D-Pad/touch controls.
+          </div>
+          <div class="tags">
+            <span class="tag">Genesis</span>
+            <span class="tag">M68000</span>
+            <span class="tag">Sprite Engine</span>
+            <span class="tag">Sprite Scaling</span>
+            <span class="tag">DNA Helix</span>
+            <span class="tag">Single-File</span>
+          </div>
+        </div>
+        <div class="btn-group">
+          <a class="btn" href="./genesis-demo/" style="flex:1;">Launch Demo</a>
+        </div>
+      </div>
+
+      <!-- Sega CD Turnkey Demo -->
+      <div class="card">
+        <div>
+          <div class="card-title">
+            <span>Sega CD Turnkey Demo</span>
+            <span class="badge">Sega CD</span>
+          </div>
+          <div class="card-desc">
+            Sega CD Mode 1 architecture featuring Sub-68000 coprocessor @ 12.5 MHz, custom ASIC affine graphics transformation, and CHD/ISO disc streaming. Includes client-side BIOS upload modal with persistent localStorage staging.
+          </div>
+          <div class="tags">
+            <span class="tag">Sega CD</span>
+            <span class="tag">Sub-68000</span>
+            <span class="tag">ASIC</span>
+            <span class="tag">CHD Streaming</span>
+            <span class="tag">BIOS Loader</span>
+          </div>
+        </div>
+        <div class="btn-group">
+          <a class="btn" href="./sega-cd/" style="flex:1;">Launch Demo</a>
+        </div>
+      </div>
+
+      <!-- Sega CD-DA Lofi Jukebox -->
+      <div class="card">
+        <div>
+          <div class="card-title">
+            <span>Sega CD-DA Lofi Jukebox</span>
+            <span class="badge gold">Redbook Audio</span>
+          </div>
+          <div class="card-desc">
+            Interactive CD-DA (Redbook Audio) jukebox running on the Sega CD hardware. Plays 3 public domain lofi tracks by HoliznaCC0 mastered directly into a 4-track mixed-mode disc (CHD) with the built-in Sega CD BIOS CD player interface.
+          </div>
+          <div class="tags">
+            <span class="tag">Sega CD</span>
+            <span class="tag">CD-DA</span>
+            <span class="tag">Redbook Audio</span>
+            <span class="tag">HoliznaCC0</span>
+            <span class="tag">BIOS Jukebox</span>
+          </div>
+        </div>
+        <div class="btn-group">
+          <a class="btn" href="./cdda-jukebox/" style="flex:1;">Launch Demo</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="section-title">Integrated Telemetry & Hardware Profiler</div>
+    <div class="info-box">
+      <h3>Real-Time Diagnostic Inspector</h3>
+      <p>
+        Every application deployed in this suite embeds the full <strong>48-Word Telemetry Protocol</strong>. Press <code>F2</code> or <code>`</code> (tilde) anytime to toggle the real-time hardware telemetry overlay:
+      </p>
+      <ul>
+        <li><strong>Memory Subsystems:</strong> Live 32X SDRAM usage meter with exact byte headroom, DRAM framebuffer allocation, and SSF cartridge bank swap frequency.</li>
+        <li><strong>CPU Core Activity:</strong> Real-time load percentages and color-coded utilization bars for Master SH-2, Slave SH-2, Genesis M68000, and Z80 / YM2612 audio.</li>
+        <li><strong>COMM Bus Monitor:</strong> Active hexadecimal state of the 8 shared inter-CPU registers (<code>COMM0</code> through <code>COMM14</code>).</li>
+        <li><strong>Frame Timing & Budget:</strong> Rolling average core computation time in microseconds measured against the 16.67 ms NTSC frame budget.</li>
+        <li><strong>Battery SRAM Persistence:</strong> 32-bit FNV-1a dirty hashing tracking non-volatile battery SRAM and synchronizing state to browser <code>localStorage</code>.</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

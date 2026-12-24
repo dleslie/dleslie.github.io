@@ -10,6 +10,7 @@
 
   const state = {
     posts: [],
+    webapps: [],
     repos: [],
     events: [],
     feedFilter: "all",
@@ -26,6 +27,7 @@
     feedMoreBtn: document.getElementById("feed-more-btn"),
     repoSummary: document.getElementById("repo-summary"),
     repoTbody: document.getElementById("repo-tbody"),
+    webappsList: document.getElementById("webapps-list"),
     feedFilterBtns: Array.from(document.querySelectorAll("[data-feed-filter]")),
     repoSortBtns: Array.from(document.querySelectorAll("[data-repo-sort]"))
   };
@@ -78,6 +80,109 @@
       .catch(() => {
         state.posts = [];
       });
+  }
+
+  function loadWebApps() {
+    if (Array.isArray(window.__WEB_APPS__)) {
+      state.webapps = window.__WEB_APPS__;
+      return Promise.resolve();
+    }
+    return fetch("data/webapps.json")
+      .then((res) => (res.ok ? res.json() : []))
+      .then((apps) => {
+        state.webapps = Array.isArray(apps) ? apps : [];
+      })
+      .catch(() => {
+        state.webapps = [];
+      });
+  }
+
+  /**
+   * Allow only http(s) URLs or repository-relative `./` paths in generated hrefs.
+   */
+  function safeHref(url) {
+    const raw = String(url || "").trim();
+    if (/^(https?:\/\/|\.\/)/.test(raw) && !raw.includes("..")) {
+      return raw;
+    }
+    return "#";
+  }
+
+  function renderWebApps() {
+    if (!dom.webappsList) {
+      return;
+    }
+    if (!state.webapps.length) {
+      dom.webappsList.innerHTML = '<p class="muted">No web apps published.</p>';
+      return;
+    }
+
+    const html = [];
+    for (let i = 0; i < state.webapps.length; i += 1) {
+      const app = state.webapps[i];
+      const entryUrl = safeHref(app.entry || "./" + encodeURIComponent(app.id || "") + "/");
+      const version = app.version
+        ? '<span class="muted webapp-version">' + escapeHtml(app.version) + "</span>"
+        : "";
+      const extraLinks = Array.isArray(app.links)
+        ? app.links
+            .map(
+              (link) =>
+                '<a class="repo-src-link" href="' +
+                escapeHtml(safeHref(link.url)) +
+                '">[' +
+                escapeHtml(link.label) +
+                "]</a>"
+            )
+            .join(" ")
+        : "";
+      const githubLink = app.github_url
+        ? '<a class="repo-src-link" href="' +
+          escapeHtml(safeHref(app.github_url)) +
+          '" rel="noopener">[github]</a>'
+        : "";
+      const tags =
+        Array.isArray(app.tags) && app.tags.length > 0
+          ? '<div class="webapp-tags">' +
+            app.tags.map((tag) => "[" + escapeHtml(tag) + "]").join(" ") +
+            "</div>"
+          : "";
+      const licenseLinks =
+        Array.isArray(app.licenses) && app.licenses.length > 0
+          ? " — " +
+            app.licenses
+              .map(
+                (lic) =>
+                  '<a href="' +
+                  escapeHtml(safeHref(lic.url)) +
+                  '" rel="noopener">' +
+                  escapeHtml(lic.label) +
+                  "</a>"
+              )
+              .join(" · ")
+          : "";
+
+      html.push(
+        '<article class="webapp-item">' +
+          '<div class="webapp-head">' +
+            '<a class="repo-link" href="' + escapeHtml(entryUrl) + '">' +
+              escapeHtml(app.name || app.id) +
+            "</a>" +
+            version +
+            (extraLinks ? " " + extraLinks : "") +
+            (githubLink ? " " + githubLink : "") +
+          "</div>" +
+          '<p class="webapp-desc">' + escapeHtml(app.description) + "</p>" +
+          tags +
+          '<div class="webapp-license">License &amp; attribution: ' +
+            escapeHtml(app.license || "See repository") +
+            licenseLinks +
+          "</div>" +
+        "</article>"
+      );
+    }
+
+    dom.webappsList.innerHTML = html.join("");
   }
 
   function readSessionCache() {
@@ -531,8 +636,9 @@
   async function init() {
     initTheme();
     bindEvents();
-    await loadBlogPosts();
+    await Promise.all([loadBlogPosts(), loadWebApps()]);
     renderFeed();
+    renderWebApps();
     await loadGitHubData();
     updateStatusPill();
     renderFeed();

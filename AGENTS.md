@@ -9,7 +9,9 @@ It has zero framework or bundler dependencies and uses `.nojekyll` so GitHub Pag
 
 - `index.html`, `style.css`, `app.js`: Root page, styling, and client-side logic.
 - `blog.org`: Source of truth for blog-style comments (Emacs Org-mode).
+- `apps.toml`: Source of truth for public `wasm-deploy` web apps.
 - `scripts/export-org.el`: Batch Emacs Lisp exporter converting `blog.org` into `data/posts.json` and `data/posts.js`.
+- `scripts/sync_apps.py`: Pulls `apps.toml` entries via `make wasm-deploy` into staging, copies bundles into `./<id>/`, and exports public metadata to `data/webapps.json` and `data/webapps.js`.
 - `data/github-fallback.js`: Optional offline/rate-limit fallback snapshot of GitHub repos and public events.
 - `Makefile`: Build, fetch, check, and local serve automation.
 
@@ -23,6 +25,10 @@ It has zero framework or bundler dependencies and uses `.nojekyll` so GitHub Pag
   - Top-level (`*`) headings in `blog.org` are individual posts.
   - Dates come from `:DATE: YYYY-MM-DD` in `:PROPERTIES:` (or the first Org timestamp in the entry).
   - Headings marked `DRAFT`/`TODO` or tagged `:draft:`/`:noexport:` are excluded from export.
+- **Web apps workflow**:
+  - Never hand-edit `data/webapps.json` or `data/webapps.js`.
+  - Edit `apps.toml` and run `make sync-apps` (or `make sync-apps APP=<id>` for ad-hoc pulls, `make webapps-data` for metadata-only changes).
+  - License and attribution files are linked to public GitHub URLs only (do not copy license files into this repo unless the user asks).
 - **GitHub integration**:
   - `app.js` queries `https://api.github.com/users/dleslie/repos` and `.../events/public` directly in the browser, with `sessionStorage` caching (5 minutes) and `window.__GITHUB_FALLBACK__` fallback.
   - Clicking a repository must route to its GitHub Pages URL (`https://dleslie.github.io/<repo>/`, or `https://dleslie.github.io/` for `dleslie.github.io`) when `has_pages` is true, or to `html_url` otherwise.

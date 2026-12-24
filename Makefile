@@ -10,16 +10,28 @@ POSTS_SRC := blog.org
 EXPORT_SCRIPT := scripts/export-org.el
 POSTS_JSON := data/posts.json
 POSTS_JS := data/posts.js
+WEBAPPS_SRC := apps.toml
+SYNC_SCRIPT := scripts/sync_apps.py
+WEBAPPS_JSON := data/webapps.json
+WEBAPPS_JS := data/webapps.js
 GITHUB_FALLBACK := data/github-fallback.js
 
-.PHONY: all build fetch check serve clean help
+.PHONY: all build fetch webapps-data sync-apps check serve clean help
 
 all: build
 
-build: $(POSTS_JSON) $(POSTS_JS)
+build: $(POSTS_JSON) $(POSTS_JS) $(WEBAPPS_JSON) $(WEBAPPS_JS)
 
 $(POSTS_JSON) $(POSTS_JS): $(POSTS_SRC) $(EXPORT_SCRIPT)
 	$(EMACS) -Q --batch --script $(EXPORT_SCRIPT)
+
+$(WEBAPPS_JSON) $(WEBAPPS_JS): $(WEBAPPS_SRC) $(SYNC_SCRIPT)
+	$(PYTHON) $(SYNC_SCRIPT) --data-only
+
+webapps-data: $(WEBAPPS_JSON) $(WEBAPPS_JS)
+
+sync-apps:
+	$(PYTHON) $(SYNC_SCRIPT) $(if $(APP),--app "$(APP)",)
 
 fetch:
 	@mkdir -p data
@@ -38,9 +50,12 @@ fetch:
 	@echo "Updated $(GITHUB_FALLBACK)"
 
 check: build
+	PYTHONPYCACHEPREFIX="$${TMPDIR:-/tmp}/dleslie-pycache" $(PYTHON) -m py_compile $(SYNC_SCRIPT)
 	$(JQ) empty $(POSTS_JSON)
+	$(JQ) empty $(WEBAPPS_JSON)
 	$(NODE) --check app.js
 	$(NODE) --check $(POSTS_JS)
+	$(NODE) --check $(WEBAPPS_JS)
 	$(NODE) --check $(GITHUB_FALLBACK)
 	@echo "All checks passed."
 
@@ -48,7 +63,7 @@ serve:
 	$(PYTHON) -m http.server $(PORT)
 
 clean:
-	rm -f $(POSTS_JSON) $(POSTS_JS)
+	rm -f $(POSTS_JSON) $(POSTS_JS) $(WEBAPPS_JSON) $(WEBAPPS_JS)
 
 help:
 	@echo "dleslie.github.io — static site build & maintenance"
@@ -62,7 +77,9 @@ help:
 	@echo "  4. Commit $(POSTS_SRC), $(POSTS_JSON), and $(POSTS_JS) and push to GitHub."
 	@echo ""
 	@echo "Targets:"
-	@echo "  make          Export $(POSTS_SRC) -> $(POSTS_JSON) + $(POSTS_JS)"
+	@echo "  make          Export $(POSTS_SRC) -> $(POSTS_JSON) + $(POSTS_JS) and $(WEBAPPS_SRC) -> $(WEBAPPS_JSON) + $(WEBAPPS_JS)"
+	@echo "  make sync-apps [APP=<id>]  Run wasm-deploy into staging, copy into ./<id>/, and update webapps data"
+	@echo "  make webapps-data          Regenerate $(WEBAPPS_JSON) and $(WEBAPPS_JS) from $(WEBAPPS_SRC) only"
 	@echo "  make fetch    Refresh $(GITHUB_FALLBACK) from GitHub API (offline fallback)"
 	@echo "  make check    Rebuild posts and validate JSON/JavaScript syntax"
 	@echo "  make serve    Serve site locally on http://localhost:$(PORT)"

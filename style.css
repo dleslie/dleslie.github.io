@@ -343,6 +343,49 @@ a:hover {
   text-align: right;
 }
 
+/* Web apps */
+.webapp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.webapp-item {
+  padding-bottom: 1.15rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.webapp-item:last-child {
+  border-bottom: none;
+}
+
+.webapp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.webapp-version {
+  font-size: 0.82rem;
+}
+
+.webapp-desc {
+  margin: 0.3rem 0 0.45rem;
+  font-size: 0.9rem;
+}
+
+.webapp-tags {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.webapp-license {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);

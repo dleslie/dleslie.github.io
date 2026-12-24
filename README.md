@@ -6,7 +6,9 @@ Personal and professional site for `dleslie`, hosted as a static site on GitHub 
 
 - `index.html`, `style.css`, `app.js` — static page, styling, and client-side GitHub/feed logic
 - `blog.org` — Emacs Org-mode source for blog entries
+- `apps.toml` — manifest of public `wasm-deploy` web apps (source dirs, optional GitHub URLs, license/attribution links)
 - `scripts/export-org.el` — batch Emacs Lisp exporter (`blog.org` → `data/posts.json` + `data/posts.js`)
+- `scripts/sync_apps.py` — pulls apps from `apps.toml` via `make wasm-deploy` into staging, copies to `./<id>/`, and exports `data/webapps.{json,js}`
 - `data/github-fallback.js` — optional offline/rate-limit snapshot of GitHub repos and events
 - `Makefile` — build, fetch, check, and local preview automation
 - `.nojekyll` — disables Jekyll processing on GitHub Pages
@@ -57,13 +59,31 @@ make fetch
 - **Excluding specific repos**: Make a repository private on GitHub to remove it automatically, or add a name filter in `fetchAllPublicRepos()` in `app.js` if you want to hide specific public repos from the site.
 - **Click targets**: Repositories with GitHub Pages enabled (`has_pages: true`) link to `https://dleslie.github.io/<repo>/` (or `https://dleslie.github.io/` for `dleslie.github.io`); all others link to their GitHub repository (`html_url`).
 
+## Pulling In Public Web Apps
+
+Web apps live in `apps.toml` and are deployed at `./<id>/` so each app's `../` link returns directly to the root page:
+
+- Add an `[[apps]]` entry with `id`, `name`, `description`, `source_dir`, `deploy_args` (using `{stage}`), `stage_subdir`, `license`, optional `github_url`, optional `[[apps.links]]`, and `[[apps.licenses]]` links pointing to the project's public license/attribution files.
+- Pull all enabled apps (or a single app ad-hoc) by running each repo's `make wasm-deploy` into a temporary staging directory:
+
+  ```sh
+  make sync-apps                 # pull all enabled apps
+  make sync-apps APP=wasm-deploy # pull one app ad-hoc
+  make webapps-data              # regenerate data/webapps.{json,js} only
+  ```
+
+- Only public metadata is emitted to `data/webapps.json` and `data/webapps.js`; local filesystem fields (`source_dir`, `deploy_args`, `stage_subdir`, `exclude`) stay private to `apps.toml`.
+- Commit `apps.toml`, `data/webapps.json`, `data/webapps.js`, and the synced `./<id>/` directories together.
+
 ## Local Preview & Make Targets
 
 ```sh
-make          # Export blog.org -> data/posts.json + data/posts.js
-make fetch    # Refresh data/github-fallback.js from GitHub API
-make check    # Rebuild posts and validate JSON/JS syntax
-make serve    # Preview locally at http://localhost:8000
-make clean    # Remove generated data/posts.json and data/posts.js
-make help     # Print rebuild guide and target summary
+make                      # Export blog.org -> data/posts.* and apps.toml -> data/webapps.*
+make sync-apps [APP=<id>] # Build via make wasm-deploy into staging and copy into ./<id>/
+make webapps-data         # Regenerate data/webapps.{json,js} from apps.toml only
+make fetch                # Refresh data/github-fallback.js from GitHub API
+make check                # Rebuild data files and validate Python/JSON/JS syntax
+make serve                # Preview locally at http://localhost:8000
+make clean                # Remove generated data/posts.* and data/webapps.*
+make help                 # Print rebuild guide and target summary
 ```
